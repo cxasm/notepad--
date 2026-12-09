@@ -1097,37 +1097,36 @@ CCNotePad::CCNotePad(bool isMainWindows, QWidget *parent)
 	m_fileListView(nullptr), m_isInReloadFile(false), m_isToolMenuLoaded(false), m_isRecentFileLoaded(false)
 {
 	ui.setupUi(this);
-
-#ifdef Q_OS_MAC
-    setWindowIcon(QIcon(":/mac.icns"));
-#endif
-
 	NddSetting::init();
 
-	m_translator = new QTranslator(this);
-
-		m_curSoftLangs = NddSetting::getKeyValueFromNumSets(LANGS_KEY);
-
-		switch (m_curSoftLangs)
+	if (isMainWindows)
+	{
+		switch (NddSetting::getKeyValueFromNumSets(LANGS_KEY))
 		{
 		case 0: //自动选择
-		{
-		QLocale local;
-		if (local.language() == QLocale::Chinese)
-		{
-			slot_changeChinese();
-		}
+			if (QLocale().language() == QLocale::Chinese)
+				slot_changeChinese();
 			break;
-	}
 		case 1:
 			slot_changeChinese();
 			break;
 		case 2:
 			slot_changeEnglish();
 			break;
+		case 3:
+			slot_changeRussian();
+			break;
 		default:
 			break;
 		}
+	}
+
+	ui.retranslateUi(this);
+	syncLanguageMenu();
+
+#ifdef Q_OS_MAC
+    setWindowIcon(QIcon(":/mac.icns"));
+#endif
 		
 #if 0
 	if (s_padInstances == nullptr)
@@ -2048,30 +2047,68 @@ void CCNotePad::syncCurSkinToMenu(int id)
 
 void CCNotePad::slot_changeChinese()
 {
-	if (m_translator->load(":/realcompare_zh.qm"))
-	{
-		qApp->installTranslator(m_translator);
-		ui.retranslateUi(this);
+	setInterfaceLanguage(1, ":/realcompare_zh.qm");
+}
 
-		if (m_curSoftLangs != 1)
+void CCNotePad::slot_changeRussian()
+{
+	setInterfaceLanguage(3, ":/realcompare_ru.qm");
+}
+
+void CCNotePad::setInterfaceLanguage(int language, const QString &catalog)
+{
+	static QTranslator *activeTranslator = nullptr;
+	std::unique_ptr<QTranslator> translator;
+	if (!catalog.isEmpty())
+	{
+		translator.reset(new QTranslator(qApp));
+		if (!translator->load(catalog))
 		{
-			m_curSoftLangs = 1;
-			NddSetting::updataKeyValueFromNumSets(LANGS_KEY, m_curSoftLangs);
+			syncLanguageMenu();
+			return;
+		}
 	}
 
-		//如果已经加载了，则冲加载，否则中英文切换不生效
-		if (m_isToolMenuLoaded)
-		{
-#ifdef NO_PLUGIN
-			ui.menuPlugin->clear();
-			ui.menuPlugin->addAction(ui.actionPlugin_Manager);
-#endif
-			ui.menuTools->clear();
+	if (activeTranslator)
+	{
+		qApp->removeTranslator(activeTranslator);
+		delete activeTranslator;
+	}
 
-			m_isToolMenuLoaded = false;
-			slot_dynamicLoadToolMenu();
+	activeTranslator = translator.release();
+	NddSetting::updataKeyValueFromNumSets(LANGS_KEY, language);
+	if (activeTranslator)
+		qApp->installTranslator(activeTranslator);
 }
+
+void CCNotePad::syncLanguageMenu()
+{
+	const int language = NddSetting::getKeyValueFromNumSets(LANGS_KEY);
+	ui.actionChinese->setChecked(language == 1);
+	ui.actionEnglish->setChecked(language == 0 || language == 2);
+	ui.actionRussian->setChecked(language == 3);
 }
+
+void CCNotePad::changeEvent(QEvent *event)
+{
+	QMainWindow::changeEvent(event);
+	if (event->type() != QEvent::LanguageChange)
+		return;
+
+	const QString documentTitle = windowTitle();
+	ui.retranslateUi(this);
+	setWindowTitle(documentTitle);
+	syncLanguageMenu();
+	if (m_isToolMenuLoaded)
+	{
+#ifdef NO_PLUGIN
+		ui.menuPlugin->clear();
+		ui.menuPlugin->addAction(ui.actionPlugin_Manager);
+#endif
+		ui.menuTools->clear();
+		m_isToolMenuLoaded = false;
+		slot_dynamicLoadToolMenu();
+	}
 }
 
 #ifdef uos
@@ -2086,27 +2123,7 @@ void CCNotePad::adjustWInPos(QWidget* pWin)
 
 void CCNotePad::slot_changeEnglish()
 {
-	m_translator->load("");
-	qApp->installTranslator(m_translator);
-	ui.retranslateUi(this);
-
-	if (m_curSoftLangs != 2)
-	{
-		m_curSoftLangs = 2;
-		NddSetting::updataKeyValueFromNumSets(LANGS_KEY, m_curSoftLangs);
-}
-
-	//如果已经加载了，则冲加载，否则中英文切换不生效
-	if (m_isToolMenuLoaded)
-	{
-#ifdef NO_PLUGIN
-		ui.menuPlugin->clear();
-		ui.menuPlugin->addAction(ui.actionPlugin_Manager);
-#endif
-		ui.menuTools->clear();
-		m_isToolMenuLoaded = false;
-		slot_dynamicLoadToolMenu();
-}
+	setInterfaceLanguage(2, QString());
 }
 #if 0
 void CCNotePad::saveDefFont()
@@ -3240,6 +3257,8 @@ void CCNotePad::initToolBar()
 	QActionGroup* langsGroup = new QActionGroup(this);
 	langsGroup->addAction(ui.actionChinese);
 	langsGroup->addAction(ui.actionEnglish);
+	langsGroup->addAction(ui.actionRussian);
+	connect(ui.actionRussian, &QAction::triggered, this, &CCNotePad::slot_changeRussian);
 
 	connect(ui.menuLanguage, &QMenu::triggered, this, &CCNotePad::slot_lexerActTrig);
 
