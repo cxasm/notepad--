@@ -72,6 +72,7 @@ enum CODE_ID {
 	TSCII,//泰国
 	TIS_620,//泰文
 	BIG5,//繁体中文
+	WINDOWS_1251,//Cyrillic
 	CODE_END //最后一个标志,在UI上是显示一个UNKNOWN，这是一个特殊
 };
 

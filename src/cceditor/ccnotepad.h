@@ -255,12 +255,14 @@ private slots:
 	void slot_load_with_utf16_be();
 	void slot_load_with_utf16_le();
 	void slot_load_with_big5();
+	void slot_load_with_windows1251();
 	void slot_encode_gbk();
 	void slot_encode_utf8();
 	void slot_encode_utf8_bom();
 	void slot_encode_utf16_be();
 	void slot_encode_utf16_le();
 	void slot_encode_big5();
+	void slot_encode_windows1251();
 
 	void slot_lexerActTrig(QAction * action);
 	void slot_compareFile();
