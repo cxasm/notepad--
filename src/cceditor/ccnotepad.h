@@ -195,6 +195,7 @@ public slots:
 	void on_quitActiveWindow();
 
 protected:
+	void changeEvent(QEvent *event) override;
 	void closeEvent(QCloseEvent *event) override;
 	void dragEnterEvent(QDragEnterEvent* event) override;
 	void dropEvent(QDropEvent* e) override;
@@ -569,7 +570,9 @@ private:
 	static QStringList s_replaceHistroy;
 	static int s_padTimes;
 
-	int m_curSoftLangs; //当前语言0:自动 1 中文 2 英语
+	void slot_changeRussian();
+	void setInterfaceLanguage(int language, const QString &catalog);
+	void syncLanguageMenu();
 
 	static int s_autoWarp; //自动换行
 	static int s_indent; //自动缩进
@@ -577,7 +580,6 @@ private:
 	static int s_zoomValue;
 	
 	
-	QTranslator* m_translator;
 	QTimer * m_timerAutoSave;
 
 	QToolButton* m_newFile;

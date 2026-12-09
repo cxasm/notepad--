@@ -481,6 +481,7 @@
      </property>
      <addaction name="actionChinese"/>
      <addaction name="actionEnglish"/>
+     <addaction name="actionRussian"/>
     </widget>
     <addaction name="actionOptions"/>
     <addaction name="menuLanguage_2"/>
@@ -1583,6 +1584,14 @@
    </property>
    <property name="text">
     <string>English</string>
+   </property>
+  </action>
+  <action name="actionRussian">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string notr="true">Русский</string>
    </property>
   </action>
   <action name="actionChinese">

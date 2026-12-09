@@ -27,7 +27,7 @@ INCLUDEPATH += cceditor
 
 DEFINES +=  QSCINTILLA_DLL
 
-TRANSLATIONS += realcompare_zh.ts
+TRANSLATIONS += realcompare_zh.ts realcompare_ru.ts
 	
 win32 {
    if(contains(QMAKE_HOST.arch, x86_64)){
