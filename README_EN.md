@@ -56,6 +56,30 @@ Recently, the code was made available online. However, the commercial comparison
 yay -S notepad---git
 ```
 
+## Windows-1251 (Cyrillic)
+
+To read a Windows-1251 / CP1251 file, open it and select **Encoding > Other >
+Windows-1251**. To save the current text in this encoding, select **Encoding >
+Convert to Other > Windows-1251**, then save the file. Windows-1251 is also
+available as a target in the batch encoding converter.
+
+Windows-1251 is selected manually; automatic detection currently targets UTF
+encodings and GBK.
+
+### Encoding regression tests
+
+With the build dependencies above and Qt5 Test installed:
+
+```sh
+cmake -S . -B build -DNDD_BUILD_TESTS=ON
+cmake --build build -j4
+ctest --test-dir build --output-on-failure
+```
+
+The tests cover Cyrillic decoding, byte-for-byte saving without a BOM, reloading,
+editing, encoding selection across tabs, and batch conversion to/from UTF-8.
+They run with Qt's offscreen platform and use temporary files and settings.
+
 ## Preview
 
 ![Input description picture](png/20221107_160824.png)
