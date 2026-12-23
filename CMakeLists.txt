@@ -56,6 +56,12 @@ ${PROJECT_SOURCE_DIR}/src/qscint/scintilla/boostregex
 
 target_link_libraries(${PROJECT_NAME} qscint Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Concurrent Qt5::Network  Qt5::PrintSupport Qt5::XmlPatterns)
 
+option(NDD_BUILD_TESTS "Build encoding regression tests" OFF)
+if(NDD_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 # set(PROJECT_BINARY_DIR "${PROJECT_BINARY_DIR}/bin")
 # set(EXECUTABLE_OUTPUT_PATH ${PROJECT_BINARY_DIR}/bin)
 

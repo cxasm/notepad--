@@ -62,6 +62,11 @@ CODE_ID Encode::getCodeByName(QString name)
 	{
 		id = CODE_ID::KOI8_R;
 	}
+	else if (name.compare("Windows-1251", Qt::CaseInsensitive) == 0 ||
+		name.compare("CP1251", Qt::CaseInsensitive) == 0)
+	{
+		id = CODE_ID::WINDOWS_1251;
+	}
 	else if (name == "TSCII")
 	{
 		id = CODE_ID::TSCII;
@@ -147,6 +152,9 @@ QString Encode::getCodeNameById(CODE_ID id)
 		break;
 	case KOI8_R:
 		ret = "KOI8-R";
+		break;
+	case WINDOWS_1251:
+		ret = "Windows-1251";
 		break;
 	case TSCII:
 		ret = "TSCII";
@@ -285,6 +293,9 @@ QString Encode::getQtCodecNameById(CODE_ID id)
 		break;
 	case KOI8_R:
 		ret = "KOI8-R";
+		break;
+	case WINDOWS_1251:
+		ret = "Windows-1251";
 		break;
 	case TSCII:
 		ret = "TSCII";

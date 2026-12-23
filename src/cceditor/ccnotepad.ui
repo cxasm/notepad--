@@ -245,12 +245,14 @@
       <string>Other</string>
      </property>
      <addaction name="actionBig5"/>
+     <addaction name="actionWindows1251"/>
     </widget>
     <widget class="QMenu" name="menuConvert_to_Other">
      <property name="title">
       <string>Convert to Other</string>
      </property>
      <addaction name="actionToBig5"/>
+     <addaction name="actionToWindows1251"/>
     </widget>
     <addaction name="actionencode_in_GBK"/>
     <addaction name="actionencode_in_uft8"/>
@@ -1894,6 +1896,19 @@
     <string>Big5</string>
    </property>
   </action>
+  <action name="actionWindows1251">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Windows-1251</string>
+   </property>
+  </action>
+  <action name="actionToWindows1251">
+   <property name="text">
+    <string>Windows-1251</string>
+   </property>
+  </action>
   <action name="action24">
    <property name="checkable">
     <bool>true</bool>
@@ -3372,6 +3387,38 @@
    </hints>
   </connection>
   <connection>
+   <sender>actionWindows1251</sender>
+   <signal>triggered()</signal>
+   <receiver>CCNotePad</receiver>
+   <slot>slot_load_with_windows1251()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>-1</x>
+     <y>-1</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>792</x>
+     <y>394</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>actionToWindows1251</sender>
+   <signal>triggered()</signal>
+   <receiver>CCNotePad</receiver>
+   <slot>slot_encode_windows1251()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>-1</x>
+     <y>-1</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>792</x>
+     <y>394</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
    <sender>actionClear_History</sender>
    <signal>triggered()</signal>
    <receiver>CCNotePad</receiver>
@@ -3591,6 +3638,8 @@
   <slot>slot_findPrev()</slot>
   <slot>slot_load_with_big5()</slot>
   <slot>slot_encode_big5()</slot>
+  <slot>slot_load_with_windows1251()</slot>
+  <slot>slot_encode_windows1251()</slot>
   <slot>slot_aboutNdd()</slot>
   <slot>slot_formatXml()</slot>
   <slot>slot_formatJson()</slot>

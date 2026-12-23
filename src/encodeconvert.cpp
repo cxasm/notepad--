@@ -419,9 +419,13 @@ CODE_ID EncodeConvert::convertFileToCode(QString& filePath, CODE_ID srcCode, COD
 CODE_ID EncodeConvert::getComboBoxCode(int index){
 	CODE_ID ret = CODE_ID::UNKOWN;
 
-	if (index < CODE_END)
+	// Keep this list in the same order as codeToComboBox in encodeconvert.ui.
+	static const CODE_ID codes[] = {
+		UTF8_NOBOM, UTF8_BOM, UNICODE_LE, UNICODE_BE, GBK, WINDOWS_1251
+	};
+	if (index >= 0 && index < static_cast<int>(sizeof(codes) / sizeof(codes[0])))
 	{
-		ret = (CODE_ID)index;
+		ret = codes[index];
 	}
 	return ret;
 };

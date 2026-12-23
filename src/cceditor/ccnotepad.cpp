@@ -3132,6 +3132,7 @@ void CCNotePad::initToolBar()
 	m_pEncodeActGroup->addAction(ui.actionencode_in_UCS_BE_BOM);
 	m_pEncodeActGroup->addAction(ui.actionencode_in_UCS_2_LE_BOM);
 	m_pEncodeActGroup->addAction(ui.actionBig5);
+	m_pEncodeActGroup->addAction(ui.actionWindows1251);
 	m_pEncodeActGroup->setExclusive(true);
 
 	m_pLineEndActGroup = new QActionGroup(this);
@@ -5449,6 +5450,10 @@ bool  CCNotePad::saveFile(QString fileName, ScintillaEditView* pEdit, bool isBak
 	{
 		QTextCodec::setCodecForLocale(QTextCodec::codecForName("BIG5-HKSCS"));
 	}
+	else if (dstCode == CODE_ID::WINDOWS_1251)
+	{
+		QTextCodec::setCodecForLocale(QTextCodec::codecForName("Windows-1251"));
+	}
 	else
 	{
 		//对于其它非识别编码，统一转换为utf8。减去让用户选择的麻烦
@@ -7732,6 +7737,10 @@ void CCNotePad::syncCurDocEncodeToMenu(QWidget* curEdit)
 			ui.actionBig5->setChecked(true);
 			break;
 
+		case WINDOWS_1251:
+			ui.actionWindows1251->setChecked(true);
+			break;
+
 		default:
 			break;
 		}
@@ -9556,6 +9565,16 @@ void CCNotePad::slot_load_with_big5()
 void CCNotePad::slot_encode_big5()
 {
 	transDocToEncord(BIG5);
+}
+
+void CCNotePad::slot_load_with_windows1251()
+{
+	reloadTextFileWithCode(CODE_ID::WINDOWS_1251);
+}
+
+void CCNotePad::slot_encode_windows1251()
+{
+	transDocToEncord(WINDOWS_1251);
 }
 
 //为窗口注册ECS退出快捷键
