@@ -1116,6 +1116,9 @@ CCNotePad::CCNotePad(bool isMainWindows, QWidget *parent)
 		case 3:
 			slot_changeRussian();
 			break;
+		case 4:
+			slot_changePortugueseBrazil();
+			break;
 		default:
 			break;
 		}
@@ -2055,6 +2058,11 @@ void CCNotePad::slot_changeRussian()
 	setInterfaceLanguage(3, ":/realcompare_ru.qm");
 }
 
+void CCNotePad::slot_changePortugueseBrazil()
+{
+	setInterfaceLanguage(4, ":/realcompare_pt_BR.qm");
+}
+
 void CCNotePad::setInterfaceLanguage(int language, const QString &catalog)
 {
 	static QTranslator *activeTranslator = nullptr;
@@ -2087,6 +2095,7 @@ void CCNotePad::syncLanguageMenu()
 	ui.actionChinese->setChecked(language == 1);
 	ui.actionEnglish->setChecked(language == 0 || language == 2);
 	ui.actionRussian->setChecked(language == 3);
+	ui.actionPortugueseBrazil->setChecked(language == 4);
 }
 
 void CCNotePad::changeEvent(QEvent *event)
@@ -3259,7 +3268,9 @@ void CCNotePad::initToolBar()
 	langsGroup->addAction(ui.actionChinese);
 	langsGroup->addAction(ui.actionEnglish);
 	langsGroup->addAction(ui.actionRussian);
+	langsGroup->addAction(ui.actionPortugueseBrazil);
 	connect(ui.actionRussian, &QAction::triggered, this, &CCNotePad::slot_changeRussian);
+	connect(ui.actionPortugueseBrazil, &QAction::triggered, this, &CCNotePad::slot_changePortugueseBrazil);
 
 	connect(ui.menuLanguage, &QMenu::triggered, this, &CCNotePad::slot_lexerActTrig);
 
