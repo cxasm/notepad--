@@ -573,6 +573,7 @@ private:
 	static int s_padTimes;
 
 	void slot_changeRussian();
+	void slot_changePortugueseBrazil();
 	void setInterfaceLanguage(int language, const QString &catalog);
 	void syncLanguageMenu();
 
