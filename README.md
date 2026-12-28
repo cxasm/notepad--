@@ -20,7 +20,7 @@ Notepad--是一个轻量级文本编辑器软件,可以支持Win/Linux/Mac平台
 中国国内使用https://gitee.com/cxasm/notepad-- 。国外使用本GitHub库，该库会定期同步国内Gitee库。
 由于作者在中国经常网络无法访问GitHub，所以该库可能不会及时更新，还请见谅。
 
-最新版本下载地址：https://gitee.com/cxasm/notepad--/releases/tag/v3.5
+最新版本下载地址：https://gitee.com/cxasm/notepad--/releases/tag/v3.9.4
 
 **鉴于Notepad--遭到竞品软件的匿名发帖诋毁，ndd项目申明：** 
 
